@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tán Gái Đại Cương</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#" aria-label="Tán Gái Đại Cương, trang chủ">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Tán Gái Đại Cương
+        </a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div id="home">
+        <section class="hero" aria-labelledby="home-title">
+          <div class="hero-copy">
+            <h1 id="home-title" tabindex="-1">Tán Gái<br> Đại Cương</h1>
+            <p>Hai khóa học qua video và tài liệu đi kèm.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="hero-orbit"></span>
+            <span class="hero-sphere"></span>
+            <span class="hero-spark"></span>
+          </div>
+        </section>
+
+        <section class="library" aria-labelledby="library-title">
+          <h2 id="library-title">Chọn nội dung học</h2>
+          <ul class="card-grid" id="catalog">
+            <li class="card document-card">
+              <div class="card-cover cover-sand" aria-hidden="true">
+                <span class="cover-art"></span>
+                <span class="cover-icon paper-icon"></span>
+              </div>
+              <div class="card-body">
+                <p class="item-type">Tài liệu PDF</p>
+                <h3>Tán gái đại cương</h3>
+                <p class="card-status">Chưa mở tài liệu</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="course" id="course" aria-labelledby="course-title" hidden>
+        <a class="back-link" href="#"><span aria-hidden="true">←</span> Trang chủ</a>
+        <div class="course-intro">
+          <p class="item-type">Khóa học video</p>
+          <h1 id="course-title" tabindex="-1"></h1>
+        </div>
+        <h2>Danh sách bài học</h2>
+        <ul class="lesson-list" id="lesson-list"></ul>
+      </section>
+    </main>
+
+    <dialog class="player" id="player" aria-labelledby="player-title">
+      <div class="player-header">
+        <h2 id="player-title"></h2>
+        <button class="close-button" id="close-player" type="button" autofocus>
+          Đóng <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <video id="lesson-video" controls playsinline preload="none"></video>
+      <p class="player-error" id="player-error" role="status" hidden>Không phát được video. Hãy đóng cửa sổ và mở lại bài học.</p>
+    </dialog>
+  </body>
+</html>
