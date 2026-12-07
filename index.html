@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-video-release="">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tán Gái Đại Cương</title>
-    <link rel="stylesheet" href="/styles.css">
-    <script type="module" src="/app.mjs"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./reader.mjs"></script>
   </head>
   <body>
     <header class="site-header">
@@ -42,7 +43,7 @@
               <div class="card-body">
                 <p class="item-type">Tài liệu PDF</p>
                 <h3>Tán gái đại cương</h3>
-                <p class="card-status">Chưa mở tài liệu</p>
+                <a class="card-link" id="open-reader" href="./Tán gái đại cương.pdf" aria-label="Đọc PDF · Tán gái đại cương" aria-haspopup="dialog">Đọc tài liệu <span aria-hidden="true">↗</span></a>
               </div>
             </li>
           </ul>
@@ -69,6 +70,22 @@
       </div>
       <video id="lesson-video" controls playsinline preload="none"></video>
       <p class="player-error" id="player-error" role="status" hidden>Không phát được video. Hãy đóng cửa sổ và mở lại bài học.</p>
+    </dialog>
+    <dialog class="player reader" id="reader" aria-labelledby="reader-title">
+      <div class="player-header">
+        <h2 id="reader-title">Tán gái đại cương</h2>
+        <button class="close-button" id="close-reader" type="button" autofocus>
+          Đóng <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="reader-tools">
+        <button class="close-button" id="reader-zoom" type="button" disabled>Phóng to</button>
+        <a href="./Tán gái đại cương.pdf" target="_blank" rel="noopener">Mở PDF gốc <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="reader-scroll" id="reader-scroll" role="region" aria-label="Các trang PDF" tabindex="0">
+        <p class="reader-status" id="reader-status" role="status"></p>
+        <div class="reader-pages" id="reader-pages"></div>
+      </div>
     </dialog>
   </body>
 </html>

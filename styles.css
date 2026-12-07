@@ -263,19 +263,20 @@ main h2 {
   font: 500 clamp(1.25rem, 2.05vw, 1.65rem)/1.18 var(--display);
 }
 
-.card-link, .card-status {
+.card-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
   margin-top: auto;
   font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
 }
 
-.card-link { color: var(--accent); font-weight: 650; text-decoration: none; }
 .card-link::after { content: ""; position: absolute; inset: 0; }
 .card-link:focus-visible { outline: none; }
-.card-status { color: var(--muted); }
 
 .course { max-width: 810px; margin-inline: auto; }
 
@@ -374,6 +375,60 @@ main h2 {
 .player video:focus-visible { outline-offset: -4px; }
 .player-error { padding: 12px 16px; color: var(--accent); }
 :root:has(.player[open]) { overflow: hidden; }
+
+.reader[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(900px, calc(100% - 16px));
+  height: calc(100% - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: hidden;
+}
+
+.reader-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 0 16px 10px;
+}
+
+.reader-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+.reader-scroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  background: #eee6df;
+}
+
+.reader-scroll:focus-visible { outline-offset: -4px; }
+.reader-status { padding: 16px; }
+
+.reader-pages {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 50rem);
+  margin-inline: auto;
+  padding: 8px;
+}
+
+.reader-pages.is-zoomed { width: max(42rem, 135%); }
+
+.reader-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 1px 5px #24141d33;
+}
 
 @media (max-width: 700px) {
   .shell { width: calc(100% - 36px); }

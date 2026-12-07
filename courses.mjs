@@ -48,6 +48,13 @@ const artistVideoFolders = [
   ]],
 ];
 
+export const videoReleaseTag = "videos-v1";
+
+export function releaseAssetName(lesson) {
+  const [, , courseId, lessonId] = lesson.url.split("/");
+  return `${courseId}-${lessonId}.mp4`;
+}
+
 const artistLessons = artistVideoFolders
   .flatMap(([folder, files]) => files.map((file) => {
     const [, number, name] = /^Bài (\d{2}) (.+)\.mp4$/.exec(file);

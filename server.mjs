@@ -4,11 +4,16 @@ import { stat } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
 import { courses } from "./courses.mjs";
 
+const pdfFile = "Tán gái đại cương.pdf";
 const files = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/app.mjs", ["app.mjs", "text/javascript; charset=utf-8"]],
   ["/courses.mjs", ["courses.mjs", "text/javascript; charset=utf-8"]],
+  ["/reader.mjs", ["reader.mjs", "text/javascript; charset=utf-8"]],
+  ["/vendor/pdfjs/pdf.min.mjs", ["vendor/pdfjs/pdf.min.mjs", "text/javascript; charset=utf-8"]],
+  ["/vendor/pdfjs/pdf.worker.min.mjs", ["vendor/pdfjs/pdf.worker.min.mjs", "text/javascript; charset=utf-8"]],
+  ["/" + encodeURIComponent(pdfFile), [pdfFile, "application/pdf"]],
 ]);
 
 for (const { lessons } of courses) {

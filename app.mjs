@@ -1,4 +1,4 @@
-import { courses } from "./courses.mjs";
+import { courses, releaseAssetName } from "./courses.mjs";
 
 const home = document.querySelector("#home");
 const homeTitle = document.querySelector("#home-title");
@@ -11,6 +11,7 @@ const player = document.querySelector("#player");
 const playerTitle = document.querySelector("#player-title");
 const video = document.querySelector("#lesson-video");
 const playerError = document.querySelector("#player-error");
+const releaseBase = document.documentElement.dataset.videoRelease;
 
 for (const course of courses) {
   const card = document.createElement("li");
@@ -39,7 +40,7 @@ function openPlayer(lesson) {
   playerTitle.textContent = lesson.title;
   playerError.hidden = true;
   player.showModal();
-  video.src = lesson.url;
+  video.src = releaseBase ? new URL(releaseAssetName(lesson), releaseBase).href : lesson.url;
   video.play().catch(() => {
     // If autoplay is blocked, the learner can still use the video controls.
   });
